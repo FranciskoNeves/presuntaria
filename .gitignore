@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+generated/
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+npm-debug.log*
