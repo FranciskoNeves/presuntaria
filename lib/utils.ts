@@ -22,6 +22,12 @@ export const orderStatusLabels: Record<string, string> = {
   CANCELLED: "Cancelada",
 };
 
+export function getOrderTotalLabel(status: string) {
+  if (status === "PAID") return "Total pago";
+  if (status === "PENDING") return "Total a pagar";
+  return "Total da encomenda";
+}
+
 export const fulfillmentStatusLabels: Record<string, string> = {
   AWAITING_PAYMENT: "A aguardar pagamento",
   PROCESSING: "Em preparação",

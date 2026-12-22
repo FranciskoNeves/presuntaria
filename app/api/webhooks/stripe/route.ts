@@ -7,6 +7,7 @@ import {
 } from "@/lib/orders";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
+import { isSuccessfulCheckoutEvent, shouldCancelPendingOrder } from "@/lib/stripe-events";
 
 export const runtime = "nodejs";
 
@@ -29,10 +30,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (
-      event.type === "checkout.session.completed" ||
-      event.type === "checkout.session.async_payment_succeeded"
-    ) {
+    if (isSuccessfulCheckoutEvent(event.type)) {
       const session = event.data.object as Stripe.Checkout.Session;
       if (session.payment_status === "paid") {
         const order = await prisma.order.findUnique({
@@ -48,7 +46,7 @@ export async function POST(request: Request) {
       }
     }
 
-    if (event.type === "checkout.session.expired") {
+    if (shouldCancelPendingOrder(event.type)) {
       const session = event.data.object as Stripe.Checkout.Session;
       const order = await prisma.order.findUnique({
         where: { stripeSessionId: session.id },
