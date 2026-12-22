@@ -91,6 +91,7 @@ O SQLite incluído no MVP exige um disco persistente. Num hosting serverless ou 
 5. Configura um webhook para `/api/webhooks/stripe` com os eventos:
    - `checkout.session.completed`
    - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
    - `checkout.session.expired`
 6. Define `STRIPE_WEBHOOK_SECRET` com o signing secret desse endpoint.
 
