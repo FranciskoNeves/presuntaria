@@ -69,7 +69,7 @@ export default async function OrderPage({
           <div className="mt-6 space-y-2 border-t border-ink/10 pt-5 text-sm"><div className="flex justify-between text-ink/50"><span>Envio</span><span>Incluído</span></div><div className="flex justify-between text-lg font-bold"><span>{getOrderTotalLabel(order.status)}</span><span>{formatPrice(order.totalCents)}</span></div></div>
         </section>
 
-        <aside className="rounded-[1.5rem] border border-ink/10 bg-[#efe7dc] p-6 sm:p-7">
+        <aside className="rounded-[1.5rem] border border-ink/10 bg-wine/5 p-6 sm:p-7">
           <h3 className="font-display text-2xl">Entrega</h3>
           <p className="mt-5 text-sm leading-6 text-ink/65"><strong className="text-ink">{order.postalCode} {order.city}</strong><br />{order.country}</p>
           <p className="mt-4 text-xs leading-5 text-ink/45">A morada completa, os contactos e as notas foram partilhados apenas com os fornecedores desta encomenda.</p>

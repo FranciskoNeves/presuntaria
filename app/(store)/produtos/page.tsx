@@ -34,7 +34,7 @@ export default async function ProductsPage({
       <div className="max-w-3xl">
         <p className="eyebrow">Catálogo</p>
         <h1 className="display-title mt-4 text-6xl sm:text-7xl">Encontra o teu presunto.</h1>
-        <p className="mt-5 text-base leading-7 text-ink/55">Peças inteiras para cortar em casa, paletas para momentos mais pequenos e fatiados prontos a servir.</p>
+        <p className="mt-5 text-base leading-7 text-ink/55">Peças inteiras de ibérico e serrano para cortar em casa, e fatiados prontos a servir.</p>
       </div>
 
       <form className="mt-10 flex flex-col gap-3 rounded-2xl border border-ink/10 bg-paper p-4 sm:flex-row">

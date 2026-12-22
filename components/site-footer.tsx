@@ -20,6 +20,7 @@ export function SiteFooter() {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Marketplace</p>
           <div className="mt-4 flex flex-col gap-3 text-sm text-cream/70">
             <Link href="/admin/login" className="hover:text-white">Área de gestão</Link>
+            <Link href="/creditos-imagens" className="hover:text-white">Créditos de imagem</Link>
             <span>Pagamentos processados por Stripe</span>
             <span>Apoio ao cliente por email</span>
           </div>

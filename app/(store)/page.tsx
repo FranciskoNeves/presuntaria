@@ -22,8 +22,8 @@ export default async function HomePage() {
     }),
   ]);
 
-  const heroImage = featured[0]?.imageUrl ?? "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=85";
-  const storyImage = featured[1]?.imageUrl ?? heroImage;
+  const heroImage = "/images/hero-iberico.jpg";
+  const storyImage = "/images/fatiado-a-faca.jpg";
 
   return (
     <>
@@ -36,7 +36,7 @@ export default async function HomePage() {
               <span className="mt-2 block italic text-wine">À tua mesa.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-ink/60 sm:text-lg">
-              Selecionamos presuntos portugueses e ibéricos diretamente de pequenos produtores. Tu escolhes; nós tratamos do pagamento; o produtor trata do envio.
+              Selecionamos presuntos ibéricos e serranos diretamente de pequenos produtores. Tu escolhes; nós tratamos do pagamento; o produtor trata do envio.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/produtos" className="btn-primary px-7 py-4">
@@ -54,7 +54,7 @@ export default async function HomePage() {
           <div className="relative mx-auto w-full max-w-[580px] lg:mx-0">
             <div className="absolute -left-8 -top-8 h-40 w-40 rounded-full border border-gold/40" />
             <div className="absolute -bottom-8 -right-8 h-56 w-56 rounded-full bg-gold/10" />
-            <div className="relative aspect-[4/4.7] overflow-hidden rounded-[10rem_10rem_1.5rem_1.5rem] bg-[#dfd2c2] shadow-soft">
+            <div className="relative aspect-[4/4.7] overflow-hidden rounded-[10rem_10rem_1.5rem_1.5rem] bg-wine/10 shadow-soft">
               <Image src={heroImage} alt="Seleção de presunto da Presuntaria" fill priority sizes="(max-width: 1024px) 90vw, 45vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
               <div className="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white">
@@ -97,7 +97,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="historia" className="scroll-mt-24 bg-wine text-white">
+      <section id="historia" className="scroll-mt-24 bg-ink text-cream">
         <div className="container-shell grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
           <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem]">
             <Image src={storyImage} alt="Trabalho artesanal de seleção e corte" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
@@ -127,7 +127,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              { number: "01", title: "Escolhe os teus favoritos", text: "Explora peças inteiras, paletas e fatiados preparados por mestre cortador.", icon: Store },
+              { number: "01", title: "Escolhe os teus favoritos", text: "Explora peças inteiras de ibérico e serrano, e fatiados preparados por mestre cortador.", icon: Store },
               { number: "02", title: "Paga à Presuntaria", text: "O pagamento é processado de forma segura. Calculamos a comissão e o valor de cada produtor.", icon: ShieldCheck },
               { number: "03", title: "O produtor envia", text: "Recebes confirmação e o fornecedor recebe a encomenda com todos os dados para expedição.", icon: Truck },
             ].map((step) => (
@@ -142,7 +142,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="fornecedores" className="scroll-mt-24 border-y border-ink/10 bg-[#efe7dc] py-20 sm:py-24">
+      <section id="fornecedores" className="scroll-mt-24 border-y border-ink/10 bg-wine/5 py-20 sm:py-24">
         <div className="container-shell">
           <div className="max-w-2xl">
             <p className="eyebrow">Quem está do outro lado</p>
@@ -151,7 +151,7 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {suppliers.map((supplier, index) => (
               <div key={supplier.id} className="rounded-[1.5rem] border border-ink/10 bg-paper p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-wine font-display text-xl italic text-white">{supplier.name.charAt(0)}</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-wine font-display text-xl italic text-ink">{supplier.name.charAt(0)}</span>
                 <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.16em] text-gold">Parceiro {String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-display text-3xl">{supplier.name}</h3>
                 <p className="mt-2 text-xs font-bold text-wine">{supplier.region}</p>

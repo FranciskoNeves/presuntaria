@@ -6,7 +6,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const session = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-[#f4f1ec] lg:grid lg:grid-cols-[260px_1fr]">
+    <div className="min-h-screen bg-ink/5 lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="bg-ink lg:sticky lg:top-0 lg:h-screen"><AdminNav /></aside>
       <div className="min-w-0">
         <header className="flex items-center justify-between border-b border-ink/10 bg-paper px-5 py-4 sm:px-8">

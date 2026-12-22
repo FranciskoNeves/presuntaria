@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: PageProps) {
     <div className="container-shell py-10 sm:py-16">
       <Link href="/produtos" className="inline-flex items-center gap-2 text-xs font-bold text-ink/50 hover:text-wine"><ArrowLeft size={15} /> Voltar ao catálogo</Link>
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="relative aspect-[4/4.5] overflow-hidden rounded-[2rem] bg-[#e7ddd0]">
+        <div className="relative aspect-[4/4.5] overflow-hidden rounded-[2rem] bg-wine/10">
           <Image src={product.imageUrl} alt={product.name} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           <span className="absolute left-5 top-5 rounded-full bg-paper/90 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur">{product.curingMonths} meses de cura</span>
         </div>

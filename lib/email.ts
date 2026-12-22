@@ -56,9 +56,9 @@ export function renderSupplierEmail(input: {
   const rows = input.items
     .map(
       (item) => `<tr>
-        <td style="padding:12px 0;border-bottom:1px solid #e8e0d5">${escapeHtml(item.productName)}</td>
-        <td style="padding:12px 0;border-bottom:1px solid #e8e0d5;text-align:center">${item.quantity}</td>
-        <td style="padding:12px 0;border-bottom:1px solid #e8e0d5;text-align:right">${formatPrice(item.lineTotalCents)}</td>
+        <td style="padding:12px 0;border-bottom:1px solid rgba(56,32,11,0.15)">${escapeHtml(item.productName)}</td>
+        <td style="padding:12px 0;border-bottom:1px solid rgba(56,32,11,0.15);text-align:center">${item.quantity}</td>
+        <td style="padding:12px 0;border-bottom:1px solid rgba(56,32,11,0.15);text-align:right">${formatPrice(item.lineTotalCents)}</td>
       </tr>`,
     )
     .join("");
@@ -69,18 +69,18 @@ export function renderSupplierEmail(input: {
 
   return `<!doctype html>
   <html lang="pt">
-    <body style="margin:0;background:#f7f3ec;font-family:Arial,sans-serif;color:#201d1a">
+    <body style="margin:0;background:#ffffff;font-family:Arial,sans-serif;color:#38200b">
       <div style="max-width:640px;margin:0 auto;padding:32px 20px">
-        <div style="background:#fffdfc;padding:32px;border:1px solid #e8e0d5">
-          <p style="color:#762b35;font-size:12px;letter-spacing:2px;text-transform:uppercase">Presuntaria</p>
+        <div style="background:#ffffff;padding:32px;border:1px solid rgba(56,32,11,0.15)">
+          <p style="color:#ff6200;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase">Presuntaria</p>
           <h1 style="font-family:Georgia,serif;font-size:28px">Nova encomenda ${escapeHtml(input.order.orderNumber)}</h1>
           <p>Olá, ${escapeHtml(input.supplier.name)}. Recebeste uma nova encomenda através da Presuntaria. Prepara os produtos e trata do envio para a morada abaixo.</p>
           <table style="width:100%;border-collapse:collapse;margin:24px 0">
-            <thead><tr style="color:#66705b;font-size:12px;text-transform:uppercase"><th style="text-align:left">Produto</th><th>Qtd.</th><th style="text-align:right">Total</th></tr></thead>
+            <thead><tr style="color:#38200b;font-size:12px;text-transform:uppercase"><th style="text-align:left">Produto</th><th>Qtd.</th><th style="text-align:right">Total</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
           <p style="text-align:right;font-size:18px"><strong>Total dos produtos: ${formatPrice(total)}</strong></p>
-          <hr style="border:0;border-top:1px solid #e8e0d5;margin:24px 0">
+          <hr style="border:0;border-top:1px solid rgba(56,32,11,0.15);margin:24px 0">
           <h2 style="font-size:18px">Dados de envio</h2>
           <p><strong>${escapeHtml(input.order.customerName)}</strong><br>
           ${escapeHtml(input.order.address)}<br>
