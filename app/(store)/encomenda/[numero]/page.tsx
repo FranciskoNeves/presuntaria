@@ -6,7 +6,7 @@ import { Check, CheckCircle2, Clock3, PackageCheck, Truck } from "lucide-react";
 import { ClearCart } from "@/components/clear-cart";
 import { StatusBadge } from "@/components/status-badge";
 import { prisma } from "@/lib/prisma";
-import { formatDate, formatPrice, fulfillmentStatusLabels, orderStatusLabels } from "@/lib/utils";
+import { formatDate, formatPrice, fulfillmentStatusLabels, getOrderTotalLabel, orderStatusLabels } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +66,7 @@ export default async function OrderPage({
               </li>
             ))}
           </ul>
-          <div className="mt-6 space-y-2 border-t border-ink/10 pt-5 text-sm"><div className="flex justify-between text-ink/50"><span>Envio</span><span>Incluído</span></div><div className="flex justify-between text-lg font-bold"><span>Total pago</span><span>{formatPrice(order.totalCents)}</span></div></div>
+          <div className="mt-6 space-y-2 border-t border-ink/10 pt-5 text-sm"><div className="flex justify-between text-ink/50"><span>Envio</span><span>Incluído</span></div><div className="flex justify-between text-lg font-bold"><span>{getOrderTotalLabel(order.status)}</span><span>{formatPrice(order.totalCents)}</span></div></div>
         </section>
 
         <aside className="rounded-[1.5rem] border border-ink/10 bg-[#efe7dc] p-6 sm:p-7">
