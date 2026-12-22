@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Supplier {
+  id                  String          @id @default(cuid())
+  name                String
+  slug                String          @unique
+  email               String
+  phone               String?
+  description         String
+  region              String
+  country             String          @default("PT")
+  stripeAccountId     String?         @unique
+  stripeChargesEnabled Boolean        @default(false)
+  commissionBps       Int             @default(1500)
+  active              Boolean         @default(true)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  products            Product[]
+  orderItems          OrderItem[]
+  payouts             Payout[]
+  supplierEmails      SupplierEmail[]
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  description String
+  origin      String
+  weightGrams Int
+  curingMonths Int
+  priceCents  Int
+  stock       Int         @default(0)
+  imageUrl    String
+  featured    Boolean     @default(false)
+  active      Boolean     @default(true)
+  supplierId  String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  supplier    Supplier    @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  orderItems  OrderItem[]
+
+  @@index([supplierId])
+  @@index([active, featured])
+}
+
+model Order {
+  id                   String          @id @default(cuid())
+  orderNumber          String          @unique
+  customerName         String
+  customerEmail        String
+  customerPhone        String
+  address              String
+  postalCode           String
+  city                 String
+  country              String          @default("Portugal")
+  notes                String?
+  status               String          @default("PENDING")
+  fulfillmentStatus    String          @default("AWAITING_PAYMENT")
+  payoutStatus         String          @default("PENDING")
+  totalCents           Int
+  commissionCents      Int
+  supplierTotalCents   Int
+  stripeSessionId      String?         @unique
+  stripePaymentIntentId String?        @unique
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  items                OrderItem[]
+  payouts              Payout[]
+  supplierEmails       SupplierEmail[]
+
+  @@index([customerEmail])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id                String   @id @default(cuid())
+  orderId           String
+  productId         String
+  supplierId        String
+  productName       String
+  unitPriceCents    Int
+  quantity          Int
+  lineTotalCents    Int
+  commissionCents   Int
+  supplierAmountCents Int
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  supplier          Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([supplierId])
+}
+
+model Payout {
+  id              String   @id @default(cuid())
+  orderId         String
+  supplierId      String
+  amountCents     Int
+  status          String   @default("PENDING")
+  stripeTransferId String? @unique
+  error           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  supplier        Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, supplierId])
+  @@index([status])
+}
+
+model SupplierEmail {
+  id         String    @id @default(cuid())
+  orderId    String
+  supplierId String
+  status     String    @default("PENDING")
+  resendId   String?
+  error      String?
+  sentAt     DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  supplier   Supplier  @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, supplierId])
+  @@index([status])
+}
