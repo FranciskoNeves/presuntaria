@@ -72,7 +72,7 @@ export function renderSupplierEmail(input: {
     <body style="margin:0;background:#ffffff;font-family:Arial,sans-serif;color:#38200b">
       <div style="max-width:640px;margin:0 auto;padding:32px 20px">
         <div style="background:#ffffff;padding:32px;border:1px solid rgba(56,32,11,0.15)">
-          <p style="color:#ff6200;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase">Presuntaria</p>
+          <p style="color:#b94700;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase">Presuntaria</p>
           <h1 style="font-family:Georgia,serif;font-size:28px">Nova encomenda ${escapeHtml(input.order.orderNumber)}</h1>
           <p>Olá, ${escapeHtml(input.supplier.name)}. Recebeste uma nova encomenda através da Presuntaria. Prepara os produtos e trata do envio para a morada abaixo.</p>
           <table style="width:100%;border-collapse:collapse;margin:24px 0">

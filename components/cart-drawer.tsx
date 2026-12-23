@@ -27,9 +27,9 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <span className="rounded-full bg-cream p-5 text-wine"><ShoppingBag size={28} /></span>
+              <span className="rounded-full bg-cream p-5 text-wine-dark"><ShoppingBag size={28} /></span>
               <h3 className="mt-5 font-display text-2xl">O carrinho está vazio</h3>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-ink/55">Descobre as nossas peças selecionadas e leva o sabor dos produtores até casa.</p>
+              <p className="mt-2 max-w-xs text-sm leading-6 text-ink/70">Descobre as nossas peças selecionadas e leva o sabor dos produtores até casa.</p>
               <Link href="/produtos" onClick={() => setIsOpen(false)} className="btn-primary mt-6">Ver presuntos</Link>
             </div>
           ) : (
@@ -42,10 +42,10 @@ export function CartDrawer() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <Link href={`/produto/${item.slug}`} onClick={() => setIsOpen(false)} className="text-sm font-bold leading-5 hover:text-wine">{item.name}</Link>
-                        <p className="mt-1 text-xs text-ink/50">{item.supplierName}</p>
+                        <Link href={`/produto/${item.slug}`} onClick={() => setIsOpen(false)} className="text-sm font-bold leading-5 hover:text-wine-dark">{item.name}</Link>
+                        <p className="mt-1 text-xs text-ink/70">{item.supplierName}</p>
                       </div>
-                      <button onClick={() => removeItem(item.productId)} className="p-1 text-ink/35 hover:text-wine" aria-label={`Remover ${item.name}`}>
+                      <button onClick={() => removeItem(item.productId)} className="p-1 text-ink/70 hover:text-wine-dark" aria-label={`Remover ${item.name}`}>
                         <Trash2 size={16} />
                       </button>
                     </div>
@@ -70,7 +70,7 @@ export function CartDrawer() {
               <span>Total</span>
               <span>{formatPrice(totalCents)}</span>
             </div>
-            <p className="mb-5 text-xs text-ink/50">Envio incluído nesta seleção.</p>
+            <p className="mb-5 text-xs text-ink/70">Envio incluído nesta seleção.</p>
             <Link href="/checkout" onClick={() => setIsOpen(false)} className="btn-primary w-full">
               Finalizar compra <ArrowRight size={17} />
             </Link>

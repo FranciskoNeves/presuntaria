@@ -34,7 +34,7 @@ export function SupplierForm({ supplier }: { supplier?: SupplierValues }) {
         <label><span className="field-label">Telefone</span><input className="field" name="phone" defaultValue={supplier?.phone ?? ""} /></label>
         <label><span className="field-label">Região</span><input className="field" name="region" defaultValue={supplier?.region} required /></label>
         <label><span className="field-label">País da conta Stripe</span><select className="field" name="country" defaultValue={supplier?.country ?? "PT"}><option value="PT">Portugal</option><option value="ES">Espanha</option></select></label>
-        <label><span className="field-label">Comissão (pontos base)</span><input className="field" type="number" name="commissionBps" defaultValue={supplier?.commissionBps ?? 1500} min={0} max={10000} required /><span className="mt-1 block text-[11px] text-ink/40">1500 pontos base equivale a 15%.</span></label>
+        <label><span className="field-label">Comissão (pontos base)</span><input className="field" type="number" name="commissionBps" defaultValue={supplier?.commissionBps ?? 1500} min={0} max={10000} required /><span className="mt-1 block text-xs text-ink/70">1500 pontos base equivale a 15%.</span></label>
         <label className="sm:col-span-2"><span className="field-label">Descrição</span><textarea className="field min-h-32" name="description" defaultValue={supplier?.description} required minLength={10} /></label>
       </div>
       <label className="mt-6 flex items-center gap-3 text-sm font-bold"><input type="checkbox" name="active" defaultChecked={supplier?.active ?? true} className="h-4 w-4 accent-wine" /> Fornecedor ativo e visível na loja</label>

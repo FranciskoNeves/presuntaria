@@ -34,13 +34,13 @@ export default async function ProductsPage({
       <div className="max-w-3xl">
         <p className="eyebrow">Catálogo</p>
         <h1 className="display-title mt-4 text-6xl sm:text-7xl">Encontra o teu presunto.</h1>
-        <p className="mt-5 text-base leading-7 text-ink/55">Peças inteiras de ibérico e serrano para cortar em casa, e fatiados prontos a servir.</p>
+        <p className="mt-5 text-base leading-7 text-ink/70">Peças inteiras de ibérico e serrano para cortar em casa, e fatiados prontos a servir.</p>
       </div>
 
       <form className="mt-10 flex flex-col gap-3 rounded-2xl border border-ink/10 bg-paper p-4 sm:flex-row">
         <label className="relative flex-1">
           <span className="sr-only">Pesquisar produtos</span>
-          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/35" />
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/70" />
           <input name="q" defaultValue={q} placeholder="Pesquisar por nome, origem..." className="field pl-11" />
         </label>
         <label>
@@ -55,7 +55,7 @@ export default async function ProductsPage({
 
       <div className="mb-8 mt-10 flex items-center justify-between border-b border-ink/10 pb-4">
         <p className="text-sm font-bold">{products.length} {products.length === 1 ? "produto" : "produtos"}</p>
-        {(q || fornecedor) && <a href="/produtos" className="text-xs font-bold text-wine hover:underline">Limpar filtros</a>}
+        {(q || fornecedor) && <a href="/produtos" className="text-xs font-bold text-wine-dark hover:underline">Limpar filtros</a>}
       </div>
 
       {products.length > 0 ? (
@@ -65,7 +65,7 @@ export default async function ProductsPage({
       ) : (
         <div className="rounded-3xl border border-dashed border-ink/20 bg-paper px-6 py-20 text-center">
           <h2 className="font-display text-3xl">Não encontrámos essa seleção.</h2>
-          <p className="mt-3 text-sm text-ink/50">Experimenta outra pesquisa ou vê todos os produtos.</p>
+          <p className="mt-3 text-sm text-ink/70">Experimenta outra pesquisa ou vê todos os produtos.</p>
           <a href="/produtos" className="btn-secondary mt-6">Ver todo o catálogo</a>
         </div>
       )}
