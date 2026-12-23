@@ -105,7 +105,7 @@ Os transfers são criados depois do pagamento. Verifica na Stripe os saldos disp
 
 ### Conteúdo e requisitos legais
 
-Os produtos, produtores e contactos do seed são fictícios. As imagens vêm do Unsplash. Substitui todo o conteúdo de demonstração e agrega, antes da abertura:
+Os produtos, produtores e contactos do seed são fictícios. As imagens de demonstração estão em `public/images`, com autores, fontes e licenças na página `/creditos-imagens`. Substitui todo o conteúdo de demonstração e agrega, antes da abertura:
 
 - termos e condições, privacidade e livro de reclamações;
 - informação de IVA e faturação;

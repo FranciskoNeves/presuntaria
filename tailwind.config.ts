@@ -8,19 +8,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#F7F3EC",
-        paper: "#FFFDFC",
-        ink: "#201D1A",
-        wine: "#762B35",
-        gold: "#B08D57",
-        sage: "#66705B",
+        cream: "#ffffff",
+        paper: "#ffffff",
+        ink: "#38200b",
+        wine: "#ff6200",
+        gold: "#ff6200",
+        sage: "#38200b",
       },
       fontFamily: {
         sans: ["Arial", "Helvetica", "sans-serif"],
         display: ["Georgia", "Times New Roman", "serif"],
       },
       boxShadow: {
-        soft: "0 18px 60px rgba(52, 38, 28, 0.10)",
+        soft: "0 18px 60px rgba(56, 32, 11, 0.12)",
       },
     },
   },

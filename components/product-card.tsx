@@ -31,7 +31,7 @@ export function formatWeight(grams: number) {
 export function ProductCard({ product }: { product: StoreProduct }) {
   return (
     <article className="group flex h-full flex-col">
-      <Link href={`/produto/${product.slug}`} className="relative block aspect-[4/4.4] overflow-hidden rounded-[1.5rem] bg-[#e9e0d4]">
+      <Link href={`/produto/${product.slug}`} className="relative block aspect-[4/4.4] overflow-hidden rounded-[1.5rem] bg-wine/10">
         <Image
           src={product.imageUrl}
           alt={product.name}

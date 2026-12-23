@@ -53,8 +53,15 @@ describe("productSchema", () => {
     }
   });
 
-  it("rejeita imagens fora do domínio configurado", () => {
+  it("aceita imagens locais e fontes configuradas", () => {
+    expect(productSchema.safeParse({ ...validProduct, imageUrl: "/images/iberico.jpg" }).success).toBe(true);
+    expect(productSchema.safeParse({ ...validProduct, imageUrl: "https://images.pexels.com/photos/123/ham.jpg" }).success).toBe(true);
+    expect(productSchema.safeParse({ ...validProduct, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/03/Jamon_Serrano.jpg" }).success).toBe(true);
+  });
+
+  it("rejeita imagens fora do domínio configurado e caminhos inseguros", () => {
     expect(productSchema.safeParse({ ...validProduct, imageUrl: "https://example.com/imagem.jpg" }).success).toBe(false);
+    expect(productSchema.safeParse({ ...validProduct, imageUrl: "/images/../secret.txt" }).success).toBe(false);
   });
 });
 

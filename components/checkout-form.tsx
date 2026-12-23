@@ -101,7 +101,7 @@ export function CheckoutForm({ demoMode, cancelled }: { demoMode: boolean; cance
         <p className="mt-3 text-center text-[11px] leading-5 text-ink/40">Os dados de pagamento são introduzidos na página segura da Stripe e não passam por este servidor.</p>
       </form>
 
-      <aside className="rounded-[1.5rem] border border-ink/10 bg-[#efe7dc] p-6 sm:p-8 lg:sticky lg:top-28">
+      <aside className="rounded-[1.5rem] border border-ink/10 bg-wine/5 p-6 sm:p-8 lg:sticky lg:top-28">
         <p className="eyebrow">A tua encomenda</p>
         <h2 className="mt-2 font-display text-3xl">Resumo</h2>
         <ul className="mt-6 space-y-5">

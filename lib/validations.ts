@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isAllowedImageUrl } from "./images";
 
 export const checkoutSchema = z.object({
   customerName: z.string().trim().min(3, "Indica o nome completo.").max(120),
@@ -46,9 +47,9 @@ export const productSchema = z.object({
   curingMonths: z.coerce.number().int().min(0).max(120),
   priceCents: z.coerce.number().int().min(1).max(100_000_000),
   stock: z.coerce.number().int().min(0).max(1_000_000),
-  imageUrl: z.string().url().max(1000).refine(
-    (value) => new URL(value).hostname === "images.unsplash.com",
-    "A imagem tem de estar em images.unsplash.com.",
+  imageUrl: z.string().max(1000).refine(
+    isAllowedImageUrl,
+    "Usa um ficheiro local em /images/ ou um URL HTTPS de uma fonte permitida.",
   ),
   supplierId: z.string().min(1),
   featured: z.coerce.boolean().optional().default(false),

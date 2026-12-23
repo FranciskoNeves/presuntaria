@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
+import { allowedImageHosts } from "./lib/images";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
+    remotePatterns: allowedImageHosts.map((hostname) => ({
+      protocol: "https" as const,
+      hostname,
+    })),
   },
 };
 

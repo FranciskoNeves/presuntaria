@@ -17,7 +17,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/95 backdrop-blur-lg">
         <div className="container-shell flex h-20 items-center justify-between">
           <Link href="/" className="flex items-center gap-3" aria-label="Presuntaria, página inicial">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-wine font-display text-xl italic text-white">P</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-wine font-display text-xl italic text-ink">P</span>
             <span>
               <span className="block font-display text-2xl font-bold leading-none tracking-[-0.04em]">Presuntaria</span>
               <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-ink/45">Marketplace de produtores</span>
@@ -34,7 +34,7 @@ export function SiteHeader() {
             <button onClick={() => setIsOpen(true)} className="relative flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-bold transition hover:border-wine hover:text-wine" aria-label={`Abrir carrinho com ${count} artigos`}>
               <ShoppingBag size={18} />
               <span className="hidden sm:inline">Carrinho</span>
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-[10px] text-white">{count}</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-[10px] text-ink">{count}</span>
             </button>
             <button onClick={() => setMenuOpen((open) => !open)} className="rounded-full border border-ink/15 p-2.5 md:hidden" aria-label="Abrir menu">
               {menuOpen ? <X size={19} /> : <Menu size={19} />}
