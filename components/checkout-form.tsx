@@ -50,9 +50,9 @@ export function CheckoutForm({ demoMode, cancelled }: { demoMode: boolean; cance
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-xl rounded-[2rem] border border-ink/10 bg-paper px-6 py-16 text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-wine"><ShoppingBag size={28} /></span>
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-wine-dark"><ShoppingBag size={28} /></span>
         <h1 className="mt-6 font-display text-4xl">O carrinho está vazio.</h1>
-        <p className="mt-3 text-sm leading-6 text-ink/55">Adiciona um ou mais produtos antes de passares ao checkout.</p>
+        <p className="mt-3 text-sm leading-6 text-ink/70">Adiciona um ou mais produtos antes de passares ao checkout.</p>
         <Link href="/produtos" className="btn-primary mt-7">Explorar presuntos <ArrowRight size={17} /></Link>
       </div>
     );
@@ -89,7 +89,7 @@ export function CheckoutForm({ demoMode, cancelled }: { demoMode: boolean; cance
           <label className="sm:col-span-2"><span className="field-label">Notas para o fornecedor (opcional)</span><textarea className="field min-h-24 resize-y" name="notes" maxLength={500} placeholder="Instruções de entrega ou detalhes sobre o corte" /></label>
         </div>
 
-        <label className="mt-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-ink/55">
+        <label className="mt-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-ink/70">
           <input type="checkbox" required className="mt-1 h-4 w-4 accent-wine" />
           <span>Autorizo a partilha dos meus dados de contacto e entrega com os fornecedores desta encomenda, exclusivamente para preparação e envio.</span>
         </label>
@@ -98,7 +98,7 @@ export function CheckoutForm({ demoMode, cancelled }: { demoMode: boolean; cance
           <LockKeyhole size={17} />
           {submitting ? "A processar..." : demoMode ? "Simular pagamento e encomenda" : `Pagar ${formatPrice(totalCents)} com Stripe`}
         </button>
-        <p className="mt-3 text-center text-[11px] leading-5 text-ink/40">Os dados de pagamento são introduzidos na página segura da Stripe e não passam por este servidor.</p>
+        <p className="mt-3 text-center text-xs leading-5 text-ink/70">Os dados de pagamento são introduzidos na página segura da Stripe e não passam por este servidor.</p>
       </form>
 
       <aside className="rounded-[1.5rem] border border-ink/10 bg-wine/5 p-6 sm:p-8 lg:sticky lg:top-28">
@@ -109,19 +109,19 @@ export function CheckoutForm({ demoMode, cancelled }: { demoMode: boolean; cance
             <li key={item.productId} className="flex gap-4 border-b border-ink/10 pb-5">
               <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
                 <Image src={item.imageUrl} alt={item.name} fill sizes="64px" className="object-cover" />
-                <span className="absolute bottom-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-white">{item.quantity}</span>
+                <span className="absolute bottom-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-xs font-bold text-white">{item.quantity}</span>
               </div>
-              <div className="min-w-0 flex-1"><p className="text-sm font-bold leading-5">{item.name}</p><p className="mt-1 text-xs text-ink/45">{item.supplierName}</p></div>
+              <div className="min-w-0 flex-1"><p className="text-sm font-bold leading-5">{item.name}</p><p className="mt-1 text-xs text-ink/70">{item.supplierName}</p></div>
               <span className="text-sm font-bold">{formatPrice(item.priceCents * item.quantity)}</span>
             </li>
           ))}
         </ul>
         <div className="mt-6 space-y-3 text-sm">
-          <div className="flex justify-between text-ink/55"><span>Subtotal</span><span>{formatPrice(totalCents)}</span></div>
-          <div className="flex justify-between text-ink/55"><span>Envio</span><span className="font-bold text-sage">Incluído</span></div>
+          <div className="flex justify-between text-ink/70"><span>Subtotal</span><span>{formatPrice(totalCents)}</span></div>
+          <div className="flex justify-between text-ink/70"><span>Envio</span><span className="font-bold text-sage">Incluído</span></div>
           <div className="flex justify-between border-t border-ink/15 pt-4 text-xl font-bold"><span>Total</span><span>{formatPrice(totalCents)}</span></div>
         </div>
-        <p className="mt-5 text-xs leading-5 text-ink/45">Se a encomenda incluir vários fornecedores, cada um receberá apenas os produtos e o valor que lhe corresponde.</p>
+        <p className="mt-5 text-xs leading-5 text-ink/70">Se a encomenda incluir vários fornecedores, cada um receberá apenas os produtos e o valor que lhe corresponde.</p>
       </aside>
     </div>
   );

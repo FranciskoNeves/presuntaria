@@ -46,7 +46,7 @@ export function ProductForm({
         <label><span className="field-label">Cura (meses)</span><input className="field" type="number" name="curingMonths" defaultValue={product?.curingMonths ?? 12} min={0} required /></label>
         <label><span className="field-label">Preço (EUR)</span><input className="field" type="number" name="price" defaultValue={product ? product.priceCents / 100 : ""} min={0.01} step="0.01" required /></label>
         <label><span className="field-label">Stock</span><input className="field" type="number" name="stock" defaultValue={product?.stock ?? 0} min={0} required /></label>
-        <label className="sm:col-span-2"><span className="field-label">Imagem</span><input className="field" type="text" name="imageUrl" defaultValue={product?.imageUrl} required placeholder="/images/presunto.jpg" /><span className="mt-1 block text-[11px] text-ink/40">Usa um ficheiro local em public/images ou um URL HTTPS de Pexels, Unsplash ou Wikimedia.</span></label>
+        <label className="sm:col-span-2"><span className="field-label">Imagem</span><input className="field" type="text" name="imageUrl" defaultValue={product?.imageUrl} required placeholder="/images/presunto.jpg" /><span className="mt-1 block text-xs text-ink/70">Usa um ficheiro local em public/images ou um URL HTTPS de Pexels, Unsplash ou Wikimedia.</span></label>
       </div>
       <div className="mt-6 flex flex-wrap gap-6">
         <label className="flex items-center gap-3 text-sm font-bold"><input type="checkbox" name="active" defaultChecked={product?.active ?? true} className="h-4 w-4 accent-wine" /> Ativo na loja</label>

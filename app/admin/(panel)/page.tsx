@@ -40,25 +40,25 @@ export default async function AdminDashboardPage() {
       {isDemoMode() && <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-800"><strong>Modo demonstração ativo.</strong> Pagamentos, transfers e emails são simulados. Desativa DEMO_MODE e configura as integrações antes de abrir a loja ao público.</div>}
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((metric) => <div key={metric.label} className="admin-card"><div className="flex items-center justify-between"><p className="text-xs font-bold text-ink/45">{metric.label}</p><metric.icon size={19} className="text-wine" /></div><p className="mt-4 font-display text-3xl font-bold">{metric.value}</p><p className="mt-2 text-xs text-ink/40">{metric.detail}</p></div>)}
+        {metrics.map((metric) => <div key={metric.label} className="admin-card"><div className="flex items-center justify-between"><p className="text-xs font-bold text-ink/70">{metric.label}</p><metric.icon size={19} className="text-wine-dark" /></div><p className="mt-4 font-display text-3xl font-bold">{metric.value}</p><p className="mt-2 text-xs text-ink/70">{metric.detail}</p></div>)}
       </div>
 
       <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1.5fr_0.8fr]">
         <section className="admin-card overflow-hidden p-0">
-          <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5"><h2 className="font-display text-2xl">Encomendas recentes</h2><Link href="/admin/encomendas" className="text-xs font-bold text-wine hover:underline">Ver todas</Link></div>
+          <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5"><h2 className="font-display text-2xl">Encomendas recentes</h2><Link href="/admin/encomendas" className="text-xs font-bold text-wine-dark hover:underline">Ver todas</Link></div>
           <div className="overflow-x-auto">
             <table className="admin-table min-w-[650px]">
               <thead><tr><th>Encomenda</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Data</th></tr></thead>
-              <tbody>{recentOrders.map((order) => <tr key={order.id}><td><Link href={`/admin/encomendas/${order.id}`} className="font-bold text-wine hover:underline">{order.orderNumber}</Link><p className="mt-1 text-xs text-ink/40">{order._count.items} artigos</p></td><td>{order.customerName}<p className="mt-1 text-xs text-ink/40">{order.customerEmail}</p></td><td className="font-bold">{formatPrice(order.totalCents)}</td><td><StatusBadge status={order.status} label={orderStatusLabels[order.status] ?? order.status} /></td><td className="text-xs text-ink/45">{formatDate(order.createdAt)}</td></tr>)}</tbody>
+              <tbody>{recentOrders.map((order) => <tr key={order.id}><td><Link href={`/admin/encomendas/${order.id}`} className="font-bold text-wine-dark hover:underline">{order.orderNumber}</Link><p className="mt-1 text-xs text-ink/70">{order._count.items} artigos</p></td><td>{order.customerName}<p className="mt-1 text-xs text-ink/70">{order.customerEmail}</p></td><td className="font-bold">{formatPrice(order.totalCents)}</td><td><StatusBadge status={order.status} label={orderStatusLabels[order.status] ?? order.status} /></td><td className="text-xs text-ink/70">{formatDate(order.createdAt)}</td></tr>)}</tbody>
             </table>
-            {recentOrders.length === 0 && <p className="px-6 py-10 text-center text-sm text-ink/45">Ainda não existem encomendas.</p>}
+            {recentOrders.length === 0 && <p className="px-6 py-10 text-center text-sm text-ink/70">Ainda não existem encomendas.</p>}
           </div>
         </section>
 
         <section className="admin-card">
-          <div className="flex items-center gap-3"><Users size={20} className="text-wine" /><h2 className="font-display text-2xl">Stock baixo</h2></div>
-          <div className="mt-5 space-y-4">{lowStock.map((product) => <div key={product.id} className="flex items-center justify-between gap-4 border-b border-ink/5 pb-4 last:border-0"><div><Link href={`/admin/produtos/${product.id}`} className="text-sm font-bold hover:text-wine">{product.name}</Link><p className="mt-1 text-xs text-ink/40">{product.supplier.name}</p></div><span className={`rounded-full px-3 py-1 text-xs font-bold ${product.stock === 0 ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-700"}`}>{product.stock} un.</span></div>)}</div>
-          {lowStock.length === 0 && <p className="mt-5 text-sm text-ink/45">Não há produtos com stock baixo.</p>}
+          <div className="flex items-center gap-3"><Users size={20} className="text-wine-dark" /><h2 className="font-display text-2xl">Stock baixo</h2></div>
+          <div className="mt-5 space-y-4">{lowStock.map((product) => <div key={product.id} className="flex items-center justify-between gap-4 border-b border-ink/5 pb-4 last:border-0"><div><Link href={`/admin/produtos/${product.id}`} className="text-sm font-bold hover:text-wine-dark">{product.name}</Link><p className="mt-1 text-xs text-ink/70">{product.supplier.name}</p></div><span className={`rounded-full px-3 py-1 text-xs font-bold ${product.stock === 0 ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-700"}`}>{product.stock} un.</span></div>)}</div>
+          {lowStock.length === 0 && <p className="mt-5 text-sm text-ink/70">Não há produtos com stock baixo.</p>}
         </section>
       </div>
     </div>

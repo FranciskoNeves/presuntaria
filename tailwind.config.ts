@@ -1,5 +1,15 @@
 import type { Config } from "tailwindcss";
 
+export const palette = {
+  cream: "#ffffff",
+  paper: "#ffffff",
+  ink: "#38200b",
+  wine: "#ff6200",
+  "wine-dark": "#b94700",
+  gold: "#ff6200",
+  sage: "#38200b",
+} as const;
+
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -7,14 +17,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
-        cream: "#ffffff",
-        paper: "#ffffff",
-        ink: "#38200b",
-        wine: "#ff6200",
-        gold: "#ff6200",
-        sage: "#38200b",
-      },
+      colors: palette,
       fontFamily: {
         sans: ["Arial", "Helvetica", "sans-serif"],
         display: ["Georgia", "Times New Roman", "serif"],

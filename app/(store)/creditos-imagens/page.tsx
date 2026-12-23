@@ -70,7 +70,7 @@ export default function ImageCreditsPage() {
     <div className="container-shell max-w-6xl py-14 sm:py-20">
       <p className="eyebrow">Transparência</p>
       <h1 className="display-title mt-4 text-5xl sm:text-6xl">Créditos de imagem.</h1>
-      <p className="mt-5 max-w-2xl text-sm leading-7 text-ink/60">
+      <p className="mt-5 max-w-2xl text-sm leading-7 text-ink/70">
         As fotografias de demonstração são de Pexels e Wikimedia Commons. Foram redimensionadas ou comprimidas para apresentação na web, sem alteração do conteúdo. Os produtos e produtores apresentados são fictícios.
       </p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -81,10 +81,10 @@ export default function ImageCreditsPage() {
             </div>
             <div className="p-5">
               <h2 className="font-display text-xl">{credit.name}</h2>
-              <p className="mt-2 text-sm text-ink/55">Fotografia: <strong>{credit.author}</strong></p>
+              <p className="mt-2 text-sm text-ink/70">Fotografia: <strong>{credit.author}</strong></p>
               <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold">
-                <a href={credit.source} target="_blank" rel="noreferrer" className="text-wine hover:underline">Ver original</a>
-                <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="text-wine hover:underline">{credit.license}</a>
+                <a href={credit.source} target="_blank" rel="noreferrer" className="text-wine-dark hover:underline">Ver original</a>
+                <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="text-wine-dark hover:underline">{credit.license}</a>
               </div>
             </div>
           </article>

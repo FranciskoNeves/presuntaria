@@ -39,7 +39,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-ink backdrop-blur">
           {product.curingMonths} meses de cura
         </span>
         <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink opacity-0 shadow-lg transition group-hover:opacity-100">
@@ -47,11 +47,11 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         </span>
       </Link>
       <div className="flex flex-1 flex-col px-1 pb-2 pt-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-wine">{product.supplier.name}</p>
-        <Link href={`/produto/${product.slug}`} className="mt-2 font-display text-2xl leading-tight tracking-[-0.02em] hover:text-wine">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-wine-dark">{product.supplier.name}</p>
+        <Link href={`/produto/${product.slug}`} className="mt-2 font-display text-2xl leading-tight tracking-[-0.02em] hover:text-wine-dark">
           {product.name}
         </Link>
-        <p className="mt-2 text-xs text-ink/50">{formatWeight(product.weightGrams)} · {product.origin}</p>
+        <p className="mt-2 text-xs text-ink/70">{formatWeight(product.weightGrams)} · {product.origin}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span className="text-lg font-bold">{formatPrice(product.priceCents)}</span>
           <AddToCartButton
